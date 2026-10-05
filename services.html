@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Velytra — Services</title>
+  <meta name="description" content="Velytra services: brokerage MCP integration, autonomous trading-ops agents, options income systems, portfolio drift monitoring, and Trader Tax Status consulting." />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -26,9 +27,9 @@
     <div class="container">
       <h1 class="section-title">Services</h1>
       <p>
-        Velytra delivers specialized fintech consulting services powered by AI assistance.
-        We help traders, advisors, and financial professionals navigate brokerage integrations
-        and tax strategy.
+        Velytra builds AI agent systems for trading operations. We connect Claude to your brokerages,
+        automate the research and monitoring work of a desk, and wrap every action in risk gates and
+        human approval. Each service below is something we run ourselves.
       </p>
     </div>
   </section>
@@ -37,32 +38,34 @@
     <div class="container grid two">
       <div class="card reveal">
         <span class="tag">Brokerage Integration</span>
-        <h2>API strategy and implementation</h2>
+        <h2>MCP servers for Schwab, Tastytrade, and Alpaca</h2>
         <p>
-          Connect your trading platforms and tools to major brokerages with confidence.
-          We provide strategic guidance and technical support for seamless integrations.
+          Give an AI assistant secure, scoped access to accounts, quotes, option chains, and orders
+          through the Model Context Protocol.
         </p>
         <ul class="list">
-          <li>Schwab API integration for account data and order execution.</li>
-          <li>Fidelity API connectivity for portfolio management systems.</li>
-          <li>Tastytrade API integration for options-focused platforms.</li>
-          <li>Multi-broker aggregation and data normalization strategies.</li>
-          <li>OAuth implementation and secure credential management.</li>
+          <li>Schwab MCP server on Cloudflare Workers with OAuth 2.0 PKCE, Durable Objects, and KV token storage.</li>
+          <li>Automated token refresh, including hands-free MFA handling, so sessions stay connected.</li>
+          <li>Tastytrade MCP for positions, DXLink streaming quotes, Greeks, and multi-leg orders.</li>
+          <li>Alpaca MCP composed from the official server with a guarded, fail-closed order surface.</li>
+          <li>Multi-broker aggregation through SnapTrade, including Fidelity, behind one broker interface.</li>
+          <li>Account identifier scrubbing and tool allowlists to keep context small and data private.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">Trader Tax Status</span>
-        <h2>TTS qualification and optimization</h2>
+        <span class="tag">Agent Operations</span>
+        <h2>Autonomous agents with guardrails</h2>
         <p>
-          Navigate the complexities of Trader Tax Status with expert guidance on qualification,
-          election timing, and ongoing compliance requirements.
+          A multi-agent stack that runs on a schedule: a senior analyst screens and proposes, a reviewer
+          grades outcomes, a healer fixes its own failures, and ops alerts go to Slack.
         </p>
         <ul class="list">
-          <li>TTS qualification analysis based on trading activity and patterns.</li>
-          <li>Mark-to-Market (Section 475) election strategy and timing.</li>
-          <li>Business expense deduction optimization for trading operations.</li>
-          <li>Home office and equipment deduction structuring.</li>
-          <li>Retirement account strategies for trader entities.</li>
+          <li>Scheduled launchd jobs and Claude Code routines for daily screens, risk sweeps, and audits.</li>
+          <li>Circuit breakers for daily loss and leverage, consulted before any order.</li>
+          <li>Default-deny order guards and a walled-off real-money domain, separate from paper.</li>
+          <li>Slack channel split: recommendations and fills in one channel, ops noise in another.</li>
+          <li>Block Kit messages, slash commands backed by the analyst LLM, and a live dashboard.</li>
+          <li>Protocol skills so the agent and the human follow the same written playbook.</li>
         </ul>
       </div>
     </div>
@@ -71,33 +74,68 @@
   <section class="section">
     <div class="container grid two">
       <div class="card reveal">
-        <span class="tag">Fintech Platform Consulting</span>
-        <h2>Build and scale trading technology</h2>
+        <span class="tag">Options Income Systems</span>
+        <h2>Systematic premium selling</h2>
         <p>
-          Strategic consulting for fintech startups and established firms building trading
-          platforms, analytics tools, and financial technology products.
+          A cash-secured put income engine with covered-call overlay, built and measured as a system
+          rather than a set of hunches.
         </p>
         <ul class="list">
-          <li>Trading platform architecture and technology stack guidance.</li>
-          <li>Market data integration and vendor selection.</li>
-          <li>Performance analytics and reporting system design.</li>
-          <li>User experience strategy for trading applications.</li>
-          <li>Scalability and reliability planning for financial systems.</li>
+          <li>Volatility-based strike selection using the larger of implied and realized volatility.</li>
+          <li>Earnings and event gates, liquidity floors, and a reference short book that vetoes names.</li>
+          <li>One roll doctrine and one profit-take number, enforced in code and in the written protocol.</li>
+          <li>Multi-year option history from ORATS and DXLink for replay, with point-in-time universes.</li>
+          <li>Benchmarks that matter: the Cboe PutWrite index, buy-write indices, and off-the-shelf income ETFs.</li>
+          <li>A method audit that catches sold-at-bid fills, missing dividends, and hindsight bias.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">AI-Powered Analysis</span>
-        <h2>Intelligent consulting assistance</h2>
+        <span class="tag">Portfolio Monitoring</span>
+        <h2>Drift detection and approved rebalancing</h2>
         <p>
-          Every engagement is enhanced by our AI assistant, accelerating research,
-          analysis, and decision-making across all consulting areas.
+          Mirror a benchmark account across entities and keep it aligned without touching the
+          brokerage UI.
         </p>
         <ul class="list">
-          <li>Tax code analysis for complex trading scenarios.</li>
-          <li>Brokerage API documentation review and integration planning.</li>
-          <li>TTS qualification research and documentation support.</li>
-          <li>Trading platform technology evaluation and comparison.</li>
-          <li>Custom reporting and documentation preparation.</li>
+          <li>Morning drift report comparing a managed benchmark account to its mirror, delivered to Slack.</li>
+          <li>Live-quote rebalance proposals with what changed in the benchmark and why.</li>
+          <li>Slack approve/reject buttons, then deterministic execution with no LLM in the order path.</li>
+          <li>Equity and option orders, regular-session guard, and server-side proposal validation.</li>
+          <li>Daily options review for personal books: roll, close, or hold on every open contract.</li>
+          <li>Weekly personal-book refresh from brokerage feeds, which outrank verbal claims.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid two">
+      <div class="card reveal">
+        <span class="tag">Learning Loop</span>
+        <h2>Strategies that grade themselves</h2>
+        <p>
+          Every closed trade feeds back into the system so the playbook improves on evidence.
+        </p>
+        <ul class="list">
+          <li>Post-mortem on every close, with realized P&amp;L attribution per rule.</li>
+          <li>Weekly playbook rewrite by a reviewer agent, within a fixed budget.</li>
+          <li>Goal scorecards for income pace and drawdown, on the dashboard and in the digest.</li>
+          <li>Monthly live-versus-replay reconciliation to separate fill, selection, and exit drift.</li>
+          <li>Pull-request templates that require stated assumptions and what would flip the decision.</li>
+        </ul>
+      </div>
+      <div class="card reveal delay">
+        <span class="tag">Trader Tax Status</span>
+        <h2>TTS qualification and optimization</h2>
+        <p>
+          Practical guidance on Trader Tax Status qualification, election timing, and record-keeping
+          for active traders.
+        </p>
+        <ul class="list">
+          <li>TTS qualification analysis based on trading activity and patterns.</li>
+          <li>Mark-to-Market (Section 475) election strategy and timing.</li>
+          <li>Business expense deduction structuring for trading operations.</li>
+          <li>Documentation systems that the agents above help keep current.</li>
         </ul>
       </div>
     </div>
@@ -111,15 +149,15 @@
         <div class="grid three">
           <div>
             <h3>Project-based</h3>
-            <p>Defined scope engagements for specific needs like API integration or TTS qualification analysis.</p>
+            <p>Defined-scope builds such as an MCP server, a drift pipeline, or an options screen with backtest.</p>
           </div>
           <div>
             <h3>Advisory retainer</h3>
-            <p>Ongoing access to consulting expertise for evolving questions and strategic decisions.</p>
+            <p>Ongoing access for agent design reviews, protocol edits, and strategy questions as they arise.</p>
           </div>
           <div>
-            <h3>Implementation support</h3>
-            <p>Hands-on assistance with execution, from brokerage API setup to trading platform integration.</p>
+            <h3>Operate and improve</h3>
+            <p>We run the agents, review the ops channel, and ship fixes, with you approving every trade.</p>
           </div>
         </div>
       </div>
@@ -131,7 +169,7 @@
   <div class="container footer-grid">
     <div>
       <strong>Velytra</strong>
-      <p class="footnote">Fintech consulting services with AI assistance.</p>
+      <p class="footnote">AI agent systems for trading operations.</p>
     </div>
     <div>
       <p><a href="approach.html">Approach</a></p>

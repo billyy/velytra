@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Velytra — Credibility</title>
+  <meta name="description" content="What Velytra has built and runs: brokerage MCP servers, a multi-agent trading operations stack, an options income engine with backtests, and Slack-approved rebalancing." />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -26,8 +27,8 @@
     <div class="container">
       <h1 class="section-title">Credibility</h1>
       <p>
-        Velytra combines deep fintech expertise with hands-on trading experience to deliver
-        consulting services grounded in practical knowledge and real-world application.
+        Velytra's services are the systems we built for our own trading operation and run every day.
+        Nothing below is a slide; it is code, scheduled jobs, and Slack channels in production.
       </p>
     </div>
   </section>
@@ -35,23 +36,26 @@
   <section class="section">
     <div class="container grid two">
       <div class="card reveal">
-        <span class="tag">Trading experience</span>
-        <h2>Practitioner-level knowledge</h2>
+        <span class="tag">Built and running</span>
+        <h2>A multi-agent trading operations stack</h2>
         <ul class="list">
-          <li>Thousands of documented trades analyzed for pattern recognition and system refinement.</li>
-          <li>Active experience with options strategies including spreads, PMCCs, and premium selling.</li>
-          <li>Direct integration work with Schwab and Tastytrade platforms.</li>
-          <li>Hands-on TTS qualification and MTM election implementation.</li>
+          <li>Senior analyst, weekly reviewer, QA, and self-healing agents on scheduled launchd jobs.</li>
+          <li>Hundreds of merged pull requests, each with stated assumptions and a flip condition.</li>
+          <li>Paper venue on Alpaca with a walled-off, default-deny real-money domain for Schwab.</li>
+          <li>Live dashboard, daily digest, and goal scorecards for income pace and drawdown.</li>
+          <li>Daily ops-channel review that reads the alerts and ships the fix the same day.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">Expertise areas</span>
-        <h2>Specialized knowledge domains</h2>
+        <span class="tag">Brokerage integration</span>
+        <h2>MCP servers in production</h2>
         <ul class="list">
-          <li>Brokerage API architecture and integration patterns.</li>
-          <li>Trader Tax Status qualification criteria and documentation.</li>
-          <li>Section 475 Mark-to-Market elections and implications.</li>
-          <li>Trading platform technology and analytics systems.</li>
+          <li>Schwab MCP server on Cloudflare Workers: OAuth 2.0 PKCE, Durable Objects, KV token store.</li>
+          <li>Autonomous token refresh with MFA handling, plus a watchdog for the two OAuth legs.</li>
+          <li>Tastytrade MCP with DXLink streaming quotes and Greeks feeding the option screens.</li>
+          <li>Alpaca MCP composed from the official server with every upstream tool classified.</li>
+          <li>Market data, news, memory, and strategy MCP servers behind one broker interface.</li>
+          <li>SnapTrade aggregation for Fidelity positions and activity feeds.</li>
         </ul>
       </div>
     </div>
@@ -60,25 +64,52 @@
   <section class="section">
     <div class="container grid two">
       <div class="card reveal">
-        <span class="tag">Technical capabilities</span>
-        <h2>Fintech and integration expertise</h2>
+        <span class="tag">Options income</span>
+        <h2>An engine that is measured, not assumed</h2>
         <ul class="list">
-          <li>OAuth 2.0 and API authentication implementation experience.</li>
-          <li>Trading platform data normalization and aggregation.</li>
-          <li>Real-time market data integration and handling.</li>
-          <li>Performance tracking and analytics system design.</li>
-          <li>Secure credential management and data protection.</li>
+          <li>Cash-secured put engine with covered-call overlay, sized to a sleeve with a collateral park.</li>
+          <li>Entry rule on the larger of implied and 90-day realized volatility, enforced in code.</li>
+          <li>Earnings gates, liquidity floors, trend guards, and a short-book veto on new puts.</li>
+          <li>Nineteen-year replay on ORATS and DXLink option history with point-in-time universes.</li>
+          <li>Profit-take and roll doctrine chosen from the replay and applied in both paper and real seats.</li>
+          <li>A method audit that found and fixed sold-at-bid fills, missing dividends, and hindsight bias.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">Consulting approach</span>
-        <h2>Why clients work with us</h2>
+        <span class="tag">Portfolio monitoring</span>
+        <h2>Drift and approval pipeline</h2>
         <ul class="list">
-          <li>Practitioner perspective from active trading experience.</li>
-          <li>AI-enhanced research accelerates complex analysis.</li>
-          <li>Cross-domain expertise spanning tax and technology.</li>
-          <li>Practical guidance focused on implementation, not theory.</li>
-          <li>Responsive advisory model for evolving questions.</li>
+          <li>Weekday morning drift report between a managed benchmark account and its mirror.</li>
+          <li>Rebalance proposals at the open against live quotes, including option rolls.</li>
+          <li>Slack approve/reject buttons with deterministic execution after approval.</li>
+          <li>Regular-session guard and server-side proposal validation.</li>
+          <li>Scheduled task definitions versioned in the repo and checked for drift in CI.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid two">
+      <div class="card reveal">
+        <span class="tag">Protocol skills</span>
+        <h2>One playbook for agent and human</h2>
+        <ul class="list">
+          <li>A senior analyst protocol skill covering sizing, entry and exit discipline, and defined-risk playbooks.</li>
+          <li>A daily options review skill for a real account that posts one read-only report to Slack.</li>
+          <li>Gate changes in code must update the skill in the same pull request.</li>
+          <li>Portfolio context skills so every session starts with the account structure and standing rules.</li>
+        </ul>
+      </div>
+      <div class="card reveal delay">
+        <span class="tag">Expertise areas</span>
+        <h2>Specialized knowledge domains</h2>
+        <ul class="list">
+          <li>Model Context Protocol server design, OAuth flows, and tool allowlisting.</li>
+          <li>Options strategy mechanics: spreads, PMCCs, premium selling, rolls, and assignment risk.</li>
+          <li>Backtest methodology and the ways a backtest lies.</li>
+          <li>Trader Tax Status criteria and Section 475 Mark-to-Market elections.</li>
+          <li>Claude Code agents, scheduled routines, and Slack-based operations.</li>
         </ul>
       </div>
     </div>
@@ -87,24 +118,20 @@
   <section class="section">
     <div class="container">
       <div class="card reveal">
-        <span class="tag">AI advantage</span>
-        <h2>Technology-enhanced consulting</h2>
-        <p>
-          Every Velytra engagement is powered by AI assistance that accelerates research,
-          analysis, and documentation across tax and technical domains.
-        </p>
+        <span class="tag">Why clients work with us</span>
+        <h2>Practitioner-built, production-tested</h2>
         <div class="grid three">
           <div>
-            <h3>Faster research</h3>
-            <p>AI-assisted analysis of tax code and API documentation reduces time to actionable insights.</p>
+            <h3>We run it ourselves</h3>
+            <p>Every service is a system we operate on our own book, so recommendations come with the bugs already found.</p>
           </div>
           <div>
-            <h3>Comprehensive coverage</h3>
-            <p>Systematic review ensures no critical details are missed in complex technical decisions.</p>
+            <h3>Safety is designed in</h3>
+            <p>Fail-closed guards, human approval, and a separate real-money domain are the default, not an add-on.</p>
           </div>
           <div>
-            <h3>Clear deliverables</h3>
-            <p>AI-enhanced documentation produces clear, well-organized reports and implementation guides.</p>
+            <h3>Evidence over opinion</h3>
+            <p>Strategy dials are chosen from replays and live reconciliation, and retired when the evidence turns.</p>
           </div>
         </div>
       </div>
@@ -116,7 +143,7 @@
   <div class="container footer-grid">
     <div>
       <strong>Velytra</strong>
-      <p class="footnote">Fintech consulting services with AI assistance.</p>
+      <p class="footnote">AI agent systems for trading operations.</p>
     </div>
     <div>
       <p><a href="approach.html">Approach</a></p>

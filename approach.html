@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Velytra — Approach</title>
+  <meta name="description" content="How Velytra builds AI agent systems for trading: discovery, guarded integration, autonomous operation with human approval, and a learning loop that grades the strategy." />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -26,8 +27,9 @@
     <div class="container">
       <h1 class="section-title">Approach</h1>
       <p>
-        Velytra delivers fintech consulting through a systematic, AI-enhanced methodology
-        designed to produce clear recommendations and actionable implementation plans.
+        Velytra treats an AI trading desk as an engineering system. Agents may be autonomous, but every
+        order path is gated, every rule lives in one place, and every outcome is measured against a
+        benchmark that could prove the strategy wrong.
       </p>
     </div>
   </section>
@@ -36,30 +38,30 @@
     <div class="container grid two">
       <div class="card reveal">
         <span class="tag">Discovery</span>
-        <h2>Understand the full picture</h2>
+        <h2>Map the book and the mandate</h2>
         <p>
-          Every engagement begins with comprehensive discovery to understand your current
-          situation, goals, and constraints before developing recommendations.
+          We start with your accounts, brokers, and the goals the system is graded on. A mandate written
+          in plain English keeps the agents and the humans on the same page.
         </p>
         <ul class="list">
-          <li>Current trading operation and technology stack assessment.</li>
-          <li>Tax situation and TTS qualification review.</li>
-          <li>Brokerage integration requirements and goals.</li>
-          <li>Timeline and resource constraint mapping.</li>
+          <li>Brokerage inventory: which accounts, which APIs, which approvals already exist.</li>
+          <li>Goal hierarchy with explicit tolerance bands and what bends when goals conflict.</li>
+          <li>Current workflow audit: what is manual, what is daily, what breaks silently.</li>
+          <li>Tax posture and Trader Tax Status review where relevant.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">Analysis</span>
-        <h2>AI-enhanced research</h2>
+        <span class="tag">Integration</span>
+        <h2>Connect brokers behind one interface</h2>
         <p>
-          Our AI assistant accelerates the research and analysis phase, ensuring
-          comprehensive coverage of tax implications and technical requirements.
+          Strategy code depends on a single broker abstraction. Adapters for Schwab, Tastytrade, Alpaca,
+          and SnapTrade plug in underneath and must pass the same contract tests.
         </p>
         <ul class="list">
-          <li>Tax code analysis for your specific situation.</li>
-          <li>Brokerage API capability and limitation mapping.</li>
-          <li>TTS qualification criteria research.</li>
-          <li>Trading platform technology evaluation.</li>
+          <li>MCP servers with OAuth, token refresh, and account identifier scrubbing.</li>
+          <li>Configuration, secrets, and runtime state kept strictly separate from code.</li>
+          <li>Every upstream tool classified as allowed, blocked, or removed; unknown tools denied.</li>
+          <li>Paper venue first, with the real-money path unwired until you decide otherwise.</li>
         </ul>
       </div>
     </div>
@@ -68,31 +70,33 @@
   <section class="section">
     <div class="container grid two">
       <div class="card reveal">
-        <span class="tag">Recommendation</span>
-        <h2>Clear, actionable guidance</h2>
+        <span class="tag">Guardrails</span>
+        <h2>Autonomy inside hard limits</h2>
         <p>
-          We deliver specific recommendations with clear rationale, trade-offs,
-          and implementation considerations—not generic advice.
+          Agents screen, propose, and report on their own. Orders pass through risk checks in code,
+          then through a human approval, before anything reaches a broker.
         </p>
         <ul class="list">
-          <li>Prioritized recommendations with clear reasoning.</li>
-          <li>Trade-off analysis for key decisions.</li>
-          <li>Risk assessment and mitigation strategies.</li>
-          <li>Implementation roadmap with sequenced steps.</li>
+          <li>Circuit breakers for daily loss and leverage, consulted before any order.</li>
+          <li>Default-deny order guards with per-order notional caps and session-hours checks.</li>
+          <li>Slack approve/reject buttons, then deterministic execution with no model in the loop.</li>
+          <li>A kill switch for every scheduled agent and a watchdog that restarts stale jobs.</li>
+          <li>Changes to hard rules require owner authorization, in code review and in the playbook.</li>
         </ul>
       </div>
       <div class="card reveal delay">
-        <span class="tag">Implementation</span>
-        <h2>Hands-on support</h2>
+        <span class="tag">Learning loop</span>
+        <h2>Grade the strategy, not the activity</h2>
         <p>
-          Beyond strategy, we provide implementation support to ensure recommendations
-          are executed correctly and achieve the intended outcomes.
+          A strategy that cannot be falsified is a hunch. We replay rules on years of option history,
+          reconcile live results against the replay, and let the evidence edit the playbook.
         </p>
         <ul class="list">
-          <li>Brokerage API integration guidance and troubleshooting.</li>
-          <li>TTS qualification documentation and record-keeping setup.</li>
-          <li>Trading platform configuration and testing.</li>
-          <li>Performance tracking system implementation.</li>
+          <li>Point-in-time universes and mid-price fills so the backtest cannot flatter itself.</li>
+          <li>Post-mortem on every closed trade with rule-level attribution.</li>
+          <li>Honest peers: PutWrite and buy-write indices, income ETFs, and the index itself.</li>
+          <li>Weekly reviewer rewrite of the playbook, with anti-drift checks against the mandate.</li>
+          <li>Numbers never travel without their assumptions and the condition that would flip them.</li>
         </ul>
       </div>
     </div>
@@ -101,24 +105,20 @@
   <section class="section">
     <div class="container">
       <div class="card reveal">
-        <span class="tag">Ongoing advisory</span>
-        <h2>Continuous support model</h2>
-        <p>
-          Fintech and tax landscapes evolve constantly. Our advisory retainer model
-          provides ongoing access to expertise as new questions and challenges arise.
-        </p>
+        <span class="tag">Operating principles</span>
+        <h2>How the system stays trustworthy</h2>
         <div class="grid three">
           <div>
-            <h3>Tax updates</h3>
-            <p>Guidance on tax code changes affecting traders and TTS qualification.</p>
+            <h3>One source of truth</h3>
+            <p>Shared logic lives in one core library. Agents, dashboards, and skills import it rather than reimplementing a rule.</p>
           </div>
           <div>
-            <h3>Platform changes</h3>
-            <p>Support for brokerage API updates, deprecations, and new integration opportunities.</p>
+            <h3>Same standard, both seats</h3>
+            <p>The protocol the paper agent follows is the same one used for real accounts. Paper is the venue, never a discount on care.</p>
           </div>
           <div>
-            <h3>Strategic decisions</h3>
-            <p>Advisory access for new ventures and technical questions.</p>
+            <h3>A quiet bot is a bug</h3>
+            <p>No-trade droughts and silent job failures are defects. Ops channel reviews run daily and fix what the alerts expose.</p>
           </div>
         </div>
       </div>
@@ -130,7 +130,7 @@
   <div class="container footer-grid">
     <div>
       <strong>Velytra</strong>
-      <p class="footnote">Fintech consulting services with AI assistance.</p>
+      <p class="footnote">AI agent systems for trading operations.</p>
     </div>
     <div>
       <p><a href="approach.html">Approach</a></p>
